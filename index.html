@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
   <header class="site-header">
@@ -66,5 +67,33 @@
     <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a></p>
     <p class="fine">English Made Easy &middot; Practice, Learn, Excel.</p>
   </footer>
+  <script>
+  // Register Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+
+  // Dark mode toggle
+  const savedTheme = localStorage.getItem("eme-theme");
+  if (savedTheme === "dark") document.body.classList.add("dark");
+
+  // Add toggle button to header
+  const nav = document.querySelector(".site-header nav");
+  if (nav) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-btn";
+    btn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    btn.onclick = () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("eme-theme", isDark ? "dark" : "light");
+      btn.textContent = isDark ? "☀️" : "🌙";
+    };
+    nav.append(btn);
+  }
+  </script>
 </body>
 </html>
