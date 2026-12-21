@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151515">
+  <title>Exam Updates | English Made Easy</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="English Made Easy logo" class="logo">
+      <span>English Made Easy</span>
+    </a>
+    <nav>
+      <a href="practice.html">Practice</a>
+      <a href="updates.html" aria-current="page">Updates</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Exam Updates</h1>
+    <p class="lead">Latest JAMB, WAEC, NECO, GCE, POST-UTME and general exam updates.</p>
+
+    <div class="filters" id="updateFilters">
+      <button class="pill active" data-filter="All">All</button>
+      <button class="pill" data-filter="JAMB">JAMB</button>
+      <button class="pill" data-filter="WAEC">WAEC</button>
+      <button class="pill" data-filter="NECO">NECO</button>
+      <button class="pill" data-filter="POST-UTME">POST-UTME</button>
+      <button class="pill" data-filter="General">General</button>
+    </div>
+
+    <div id="updatesList"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a></p>
+    <p class="fine">English Made Easy &middot; Practice, Learn, Excel.</p>
+  </footer>
+
+  <script src="updates.js"></script>
+  <script>
+    let activeFilter = "All";
+
+    function renderUpdates() {
+      const list = document.getElementById("updatesList");
+      list.innerHTML = "";
+      const shown = UPDATES.filter(u => activeFilter === "All" || u.category === activeFilter);
+
+      if (!shown.length) {
+        list.innerHTML = '<div class="panel"><p class="muted">No updates here yet. Check back soon.</p></div>';
+        return;
+      }
+
+      shown.forEach(u => {
+        const card = document.createElement("div");
+        card.className = "panel update-card";
+        card.innerHTML = `
+          <p class="update-meta">${u.category} · ${u.date}</p>
+          <h3>${u.title}</h3>
+          <p>${u.text}</p>
+          ${u.link ? `<a class="btn btn-ghost" href="${u.link}" target="_blank" rel="noopener">${u.linkLabel || "Read more"}</a>` : ""}
+        `;
+        list.append(card);
+      });
+    }
+
+    document.getElementById("updateFilters").addEventListener("click", e => {
+      if (e.target.classList.contains("pill")) {
+        document.querySelectorAll("#updateFilters .pill").forEach(p => p.classList.remove("active"));
+        e.target.classList.add("active");
+        activeFilter = e.target.dataset.filter;
+        renderUpdates();
+      }
+    });
+
+    renderUpdates();
+  </script>
+</body>
+</html>
