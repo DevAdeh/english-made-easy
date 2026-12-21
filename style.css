@@ -244,3 +244,41 @@ a { color: var(--red); }
   color: var(--muted);
   margin: 0;
 }
+/* Dark mode */
+body.dark {
+  --paper: #121212;
+  --card: #1e1e1e;
+  --ink: #f2eaea;
+  --muted: #b5a8a8;
+  --line: #333;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body.dark .site-header {
+  background: #0a0a0a;
+}
+
+body.dark .option-btn,
+body.dark select,
+body.dark input {
+  background: #2a2a2a;
+  color: var(--ink);
+  border-color: #444;
+}
+
+body.dark .panel,
+body.dark .card {
+  background: var(--card);
+}
+
+.theme-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 8px;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
