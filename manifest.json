@@ -1,0 +1,20 @@
+{
+  "name": "English Made Easy",
+  "short_name": "English Easy",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f6",
+  "theme_color": "#151515",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
