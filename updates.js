@@ -1,28 +1,60 @@
-const UPDATES = [
-  {
-    category: "JAMB",
-    date: "21 Dec 2026",
-    title: "JAMB 2027 UTME registration details coming soon",
-    text: "Keep checking here and on our WhatsApp channel for official JAMB registration dates, fees and centres.",
-  },
-  {
-    category: "WAEC",
-    date: "21 Dec 2026",
-    title: "WAEC GCE timetable and result updates",
-    text: "We will post official WAEC updates here as soon as they are released.",
-  },
-  {
-    category: "NECO",
-    date: "21 Dec 2026",
-    title: "NECO examination updates",
-    text: "NECO updates, registration windows and result announcements will appear here.",
-  },
-  {
-    category: "General",
-    date: "21 Dec 2026",
-    title: "Welcome to English Made Easy",
-    text: "Practice questions topic by topic for JAMB and SSCE. Follow our WhatsApp channel for exam updates.",
-    link: "https://whatsapp.com/channel/0029VbCKKAFBFLgY2KihbF1q",
-    linkLabel: "Join WhatsApp Channel",
-  },
-];
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://ksjcnhkzunuqqpekmfoo.supabase.co',
+  'sb_publishable_LCXZhV5CY7e6UTQF2iLRWw_YoBwhFVA'
+);
+
+let activeFilter = 'All';
+
+async function loadUpdates() {
+  const { data, error } = await supabase
+    .from('updates')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Updates fetch error:', error.message);
+    return [];
+  }
+  return data || [];
+}
+
+function renderUpdates(updates) {
+  const list = document.getElementById('updatesList');
+  list.innerHTML = '';
+  const shown = updates.filter(u => activeFilter === 'All' || u.category === activeFilter);
+
+  if (!shown.length) {
+    list.innerHTML = '<div class="panel"><p class="muted">No updates here yet. Check back soon.</p></div>';
+    return;
+  }
+
+  shown.forEach(u => {
+    const card = document.createElement('div');
+    card.className = 'panel update-card';
+    card.innerHTML = `
+      <p class="update-meta">${u.category} · ${new Date(u.date).toLocaleDateString()}</p>
+      <h3>${u.title}</h3>
+      <p>${u.text}</p>
+      ${u.link ? `<a class="btn btn-ghost" href="${u.link}" target="_blank" rel="noopener">${u.link_label || 'Read more'}</a>` : ''}
+    `;
+    list.append(card);
+  });
+}
+
+async function init() {
+  const updates = await loadUpdates();
+  renderUpdates(updates);
+
+  document.getElementById('updateFilters').addEventListener('click', e => {
+    if (e.target.classList.contains('pill')) {
+      document.querySelectorAll('#updateFilters .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.filter;
+      renderUpdates(updates);
+    }
+  });
+}
+
+init();
