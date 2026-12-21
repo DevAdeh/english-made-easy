@@ -205,3 +205,42 @@ a { color: var(--red); }
 
 .feedback.ok { color: #1c7c4a; }
 .feedback.error { color: #b3122b; }
+
+/* Updates page */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.pill.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  font-weight: 600;
+}
+
+.update-card h3 {
+  margin: 4px 0 6px;
+  color: var(--red-dark);
+}
+
+.update-meta {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0;
+}
