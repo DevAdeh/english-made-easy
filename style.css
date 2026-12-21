@@ -130,3 +130,78 @@ a { color: var(--red); }
 
 .site-footer a { color: #ff8f8f; }
 .fine { color: #a89c9c; font-size: 0.8rem; }
+
+/* Practice page */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-row label {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-row select {
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  background: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+.btn-ghost:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.option-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--red);
+}
+
+.option-btn.correct {
+  border-color: #1c7c4a;
+  background: #e8f7ee;
+  font-weight: 600;
+}
+
+.option-btn.wrong {
+  border-color: #b3122b;
+  background: #fde8e8;
+}
+
+.feedback {
+  margin-top: 12px;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.feedback.ok { color: #1c7c4a; }
+.feedback.error { color: #b3122b; }
