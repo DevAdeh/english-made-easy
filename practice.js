@@ -41,6 +41,14 @@ function renderQuestion() {
   document.getElementById('quizMeta').textContent =
     `${q.exam} · ${topicName} · Question ${currentIndex + 1} of ${currentList.length}`;
   document.getElementById('questionText').textContent = q.question;
+  const passageBox = document.getElementById("passageBox");
+if (q.passage) {
+  passageBox.textContent = q.passage;
+  passageBox.hidden = false;
+} else {
+  passageBox.hidden = true;
+  passageBox.textContent = "";
+}
   document.getElementById('feedback').textContent = '';
   document.getElementById('feedback').className = 'feedback';
   document.getElementById('nextQuestion').hidden = true;
